@@ -211,14 +211,14 @@ html.v2-dark{--sel-ring:#3D97B3;--sel-bg:#12303C;--sel-bg-strong:#173D4B;--sel-t
 
 /* dock: one surface for tools, swatches and the applied-material bar */
 .dock{flex:none;display:flex;flex-direction:column;gap:12px;padding:12px 0 calc(12px + var(--safe-b));background:var(--surface);border-top:1px solid var(--border)}
-.tools{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr)) 40px;gap:8px;padding:0 16px}
+.tools{display:grid;grid-template-columns:40px repeat(4,minmax(0,1fr)) 40px;gap:8px;padding:0 16px}
 .tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:0;padding:0 8px;border-radius:var(--r-btn);
   background:var(--subtle);color:var(--text);font-size:13px;font-weight:500;line-height:1;transition:background-color var(--t-fast) var(--ease)}
 .tool:hover{background:var(--subtle-2)}
 .tool.is-active{background:var(--strong);color:var(--on-strong)}
 .tool span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tool--icon{padding:0}
-@media (max-width:359px){.tools{gap:6px;grid-template-columns:44px repeat(3,minmax(0,1fr)) 44px}.tool{flex-direction:column;height:52px;font-size:11px;gap:2px;padding:0 6px}.tool .icon{width:18px;height:18px}}
+@media (max-width:359px){.tools{gap:6px;grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.tool{flex-direction:column;height:52px;font-size:11px;gap:2px;padding:0 6px}.tool .icon{width:18px;height:18px}}
 
 .swatches{display:flex;gap:10px;overflow-x:auto;padding:4px 16px;scroll-snap-type:x proximity;scroll-padding:0 16px}
 .swatch{display:block;flex:none;width:72px;height:72px;border-radius:var(--r-md);overflow:hidden;background:var(--subtle);scroll-snap-align:start;
@@ -543,6 +543,15 @@ html.v2-dark{--handle:#5F828F}
               <button type="button" role="menuitemradio" aria-checked="false" data-size="600 × 1200 mm" class="v2-size-opt dropdown__item dropdown__item--radio"><span class="tabnum">600 × 1200 mm</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
               <button type="button" role="menuitemradio" aria-checked="false" data-size="600 × 600 mm" class="v2-size-opt dropdown__item dropdown__item--radio"><span class="tabnum">600 × 600 mm</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
               <button type="button" role="menuitemradio" aria-checked="true" data-size="1200 × 1800 mm" class="v2-size-opt dropdown__item dropdown__item--radio"><span class="tabnum">1200 × 1800 mm</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+            </div>
+          </div>
+          <div class="pop">
+            <button id="v2-surface-btn" type="button" aria-label="Surface" aria-haspopup="menu" aria-expanded="false" aria-controls="v2-surface-menu" class="tool" style="width:100%"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 2.5 6.5 12 11l9.5-4.5Z"/> <path d="m2.5 12 9.5 4.5 9.5-4.5"/> <path d="m2.5 17.5 9.5 4.5 9.5-4.5"/></svg><span>Surface</span></button>
+            <div id="v2-surface-menu" role="menu" aria-label="Surface finish" class="dropdown dropdown--up" hidden>
+              <p class="dropdown__label" aria-hidden="true">Surface finish</p>
+              <button type="button" role="menuitemradio" aria-checked="true" data-surface-finish="Matt" class="v2-surface-opt dropdown__item dropdown__item--radio"><span>Matt</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-surface-finish="Glossy" class="v2-surface-opt dropdown__item dropdown__item--radio"><span>Glossy</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-surface-finish="Rustic" class="v2-surface-opt dropdown__item dropdown__item--radio"><span>Rustic</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
             </div>
           </div>
           <button type="button" aria-label="Compare" title="Compare" class="tool tool--icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20"/> <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/> <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3"/></svg></button>
@@ -943,6 +952,7 @@ html.v2-dark{--handle:#5F828F}
         wall: 'White Carrara'
       };
       const sizeBySurface = { floor: '1200 × 1800 mm', wall: '1200 × 1800 mm' };
+      const surfaceFinishBySurface = { floor: 'Matt', wall: 'Matt' };
 
       const surfaceTabs = document.querySelectorAll('.v2-surface-tab');
       const hotspots = document.querySelectorAll('.v2-hotspot');
@@ -1046,6 +1056,8 @@ html.v2-dark{--handle:#5F828F}
         hotspots.forEach((hs) => hs.classList.toggle('is-active', hs.getAttribute('data-surface-target') === target));
         const sb = document.getElementById('v2-size-btn');
         if (sb) sb.setAttribute('aria-label', 'Sizes, ' + sizeBySurface[target]);
+        const sfb = document.getElementById('v2-surface-btn');
+        if (sfb) sfb.setAttribute('aria-label', 'Surface, ' + surfaceFinishBySurface[target]);
       }
       surfaceTabs.forEach((t) => t.addEventListener('click', () => setSurface(t.getAttribute('data-surface'))));
       hotspots.forEach((h) => h.addEventListener('click', () => setSurface(h.getAttribute('data-surface-target'))));
@@ -1213,7 +1225,8 @@ html.v2-dark{--handle:#5F828F}
 
       const dropdowns = [
         [document.getElementById('v2-download-btn'), document.getElementById('v2-download-menu')],
-        [document.getElementById('v2-size-btn'), document.getElementById('v2-size-menu')]
+        [document.getElementById('v2-size-btn'), document.getElementById('v2-size-menu')],
+        [document.getElementById('v2-surface-btn'), document.getElementById('v2-surface-menu')]
       ].filter(([btn, menu]) => btn && menu);
       function closeDropdowns(except) {
         dropdowns.forEach(([btn, menu]) => {
@@ -1223,8 +1236,12 @@ html.v2-dark{--handle:#5F828F}
         });
       }
       const sizeOpts = document.querySelectorAll('.v2-size-opt');
+      const surfaceOpts = document.querySelectorAll('.v2-surface-opt');
       function syncSizeMenu() {
         sizeOpts.forEach((o) => o.setAttribute('aria-checked', o.getAttribute('data-size') === sizeBySurface[activeSurface] ? 'true' : 'false'));
+      }
+      function syncSurfaceMenu() {
+        surfaceOpts.forEach((o) => o.setAttribute('aria-checked', o.getAttribute('data-surface-finish') === surfaceFinishBySurface[activeSurface] ? 'true' : 'false'));
       }
       dropdowns.forEach(([btn, menu]) => {
         btn.addEventListener('click', (e) => {
@@ -1232,6 +1249,7 @@ html.v2-dark{--handle:#5F828F}
           const open = menu.hidden;
           closeDropdowns(menu);
           if (menu.id === 'v2-size-menu') syncSizeMenu();
+          if (menu.id === 'v2-surface-menu') syncSurfaceMenu();
           menu.hidden = !open;
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
           if (open && e.detail === 0) {
@@ -1257,6 +1275,16 @@ html.v2-dark{--handle:#5F828F}
           if (sizeBtn) sizeBtn.setAttribute('aria-label', 'Sizes, ' + sizeBySurface[activeSurface]);
           closeDropdowns();
           if (sizeBtn) sizeBtn.focus({ preventScroll: true });
+        });
+      });
+      const surfaceBtn = document.getElementById('v2-surface-btn');
+      surfaceOpts.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          surfaceFinishBySurface[activeSurface] = opt.getAttribute('data-surface-finish');
+          syncSurfaceMenu();
+          if (surfaceBtn) surfaceBtn.setAttribute('aria-label', 'Surface, ' + surfaceFinishBySurface[activeSurface]);
+          closeDropdowns();
+          if (surfaceBtn) surfaceBtn.focus({ preventScroll: true });
         });
       });
       document.addEventListener('keydown', (e) => {
