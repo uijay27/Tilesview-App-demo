@@ -258,12 +258,24 @@ img{display:block;max-width:100%}
 .v2-section-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .v2-section-title{font-size:16px;line-height:24px;font-weight:600;color:var(--text)}
 .v2-section-count{flex:none;font-size:13px;line-height:20px;font-weight:500;color:var(--muted)}
-.v2-section-help{font-size:13px;line-height:20px;color:var(--text2);text-wrap:pretty}
+.v2-section-help{margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
 .v2-section-head + .v2-filters{margin-top:-2px}
 
 /* dropdowns: same pill, border, type size and weight as the screen's chips; no extra panel around them */
-.v2-filters{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
-.v2-filters.is-single{grid-template-columns:minmax(0,1fr)}
+.v2-filters{display:flex;align-items:center;gap:8px;min-width:0}
+.v2-filters.is-single .v2-category-clip{display:none}
+.v2-type-wrap{position:relative;z-index:3;flex:0 0 132px;min-width:132px}
+.v2-category-clip{position:relative;min-width:0;width:0;flex:1 1 auto;height:44px;overflow:hidden}
+.v2-category-clip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 8%,rgba(248,250,252,0));}
+.v2-category-list{width:100%;height:44px;display:flex;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;
+  padding:2px 0 2px 14px;scroll-padding-inline:14px}
+.v2-category-list::-webkit-scrollbar{display:none}
+.v2-category{flex:none;height:40px;padding:0 16px;border:1px solid var(--border);border-radius:var(--r-full);
+  background:var(--surface);color:var(--text);font-size:14px;font-weight:500;white-space:nowrap;
+  transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.v2-category:hover{border-color:var(--control)}
+.v2-category[aria-pressed="true"]{background:#3F4A55;border-color:#3F4A55;color:#FFFFFF}
 .v2-field{position:relative;min-width:0}
 .dd-btn{display:flex;align-items:center;gap:6px;width:100%;height:40px;padding:0 12px 0 16px;border-radius:var(--r-full);
   border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;font-weight:500;line-height:1;text-align:left;
@@ -307,8 +319,7 @@ img{display:block;max-width:100%}
 .v2-add:hover{background:var(--sel-bg);border-color:#74B9CF}
 .v2-add__icon{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sel-bg);color:var(--sel-icon)}
 .v2-add__label{font-size:14px;line-height:20px;font-weight:500}
-@media (max-width:379px){.dd-btn{font-size:13px;padding:0 10px 0 14px}}
-@media (max-width:349px){.v2-filters{grid-template-columns:minmax(0,1fr)}.v2-field--end .dd-list{left:0;right:auto}}
+@media (max-width:379px){.dd-btn{font-size:13px;padding:0 10px 0 14px}.v2-type-wrap{flex-basis:112px;min-width:112px}}
 </style>
 </head>
 <body>
@@ -327,7 +338,7 @@ img{display:block;max-width:100%}
     <div id="rs-profile-backdrop" class="menu-backdrop menu-backdrop--clear" hidden></div>
     <div id="rs-profile-menu" role="menu" aria-label="Profile menu" class="menu-wrap" hidden>
       <div class="menu menu--compact">
-        <button type="button" role="menuitem" class="rs-menu-action menu-item"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg><span>Digital Showroom</span></button>
+        <a href="digital_showroom.html" role="menuitem" class="rs-menu-action menu-item"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg><span>Digital Showroom</span></a>
         <button id="rs-lang-btn" type="button" role="menuitem" aria-haspopup="dialog" class="menu-item menu-item--between">
           <span class="menu-item__lead"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/> <path d="m4 14 6-6 2-3"/> <path d="M2 5h12"/> <path d="M7 2h1"/> <path d="m22 22-5-10-5 10"/> <path d="M14 18h6"/></svg><span>Language</span></span>
           <span class="menu-item__value"><span id="rs-lang-code">EN</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span>
@@ -352,22 +363,26 @@ img{display:block;max-width:100%}
       <section class="v2-results" aria-label="Rooms">
         <!-- What this section is and what to do here; the line under the heading changes with the room type -->
         <div class="v2-section-head">
-          <p id="v2-help" class="v2-section-help">Choose a room type and category</p>
+          <h1 id="v2-help" class="v2-section-help">Explore Rooms</h1>
         </div>
 
         <!-- Room type + category: part of the room list, directly above it -->
         <div id="v2-filters" class="v2-filters">
-          <div class="v2-field" id="v2-type-field">
+          <div class="v2-field v2-type-wrap" id="v2-type-field">
             <button id="v2-type-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="v2-type-list" aria-label="Room type: 2D Preset Rooms" class="dd-btn">
               <span id="v2-type-value" class="dd-btn__value">2D Preset Rooms</span><svg class="icon dd-btn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul id="v2-type-list" role="listbox" aria-label="Room type" class="dd-list" hidden><li id="v2-type-opt-preset" role="option" tabindex="-1" aria-selected="true" data-value="preset" class="dd-opt"><span class="dd-opt__label">2D Preset Rooms</span><svg class="icon dd-opt__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></li><li id="v2-type-opt-pano" role="option" tabindex="-1" aria-selected="false" data-value="pano" class="dd-opt"><span class="dd-opt__label">Panorama Rooms</span><svg class="icon dd-opt__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></li><li id="v2-type-opt-mine" role="option" tabindex="-1" aria-selected="false" data-value="mine" class="dd-opt"><span class="dd-opt__label">My Rooms</span><svg class="icon dd-opt__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></li></ul>
           </div>
-          <div class="v2-field v2-field--end" id="v2-cat-field">
-            <button id="v2-cat-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="v2-cat-list" aria-label="Category: All categories" class="dd-btn">
-              <span id="v2-cat-value" class="dd-btn__value">All categories</span><svg class="icon dd-btn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <ul id="v2-cat-list" role="listbox" aria-label="Category" class="dd-list" hidden></ul>
+          <div class="v2-category-clip" id="v2-cat-field">
+            <div id="v2-category-list" class="v2-category-list" role="group" aria-label="Room categories">
+              <button type="button" class="v2-category" data-category="all" aria-pressed="true">All</button>
+              <button type="button" class="v2-category" data-category="living" aria-pressed="false">Living Room</button>
+              <button type="button" class="v2-category" data-category="kitchen" aria-pressed="false">Kitchen</button>
+              <button type="button" class="v2-category" data-category="bathroom" aria-pressed="false">Bathroom</button>
+              <button type="button" class="v2-category" data-category="bedroom" aria-pressed="false">Bedroom</button>
+              <button type="button" class="v2-category" data-category="outdoor" aria-pressed="false">Outdoor</button>
+            </div>
           </div>
         </div>
 
@@ -569,7 +584,7 @@ img{display:block;max-width:100%}
       });
 
 
-      const D = {"types": {"preset": "2D Preset Rooms", "pano": "Panorama Rooms", "mine": "My Rooms"}, "cats": {"preset": [["all", "All categories"], ["living", "Living Room"], ["kitchen", "Kitchen"], ["bathroom", "Bathroom"], ["bedroom", "Bedroom"], ["outdoor", "Outdoor"]], "pano": [["all", "All categories"], ["living", "Living Room"], ["dining", "Dining"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"]]}, "check": "<svg class=\"icon dd-opt__check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 6 9 17l-5-5\"/></svg>", "help": {"preset": "Choose a room type and category, then tap a room to try products in it.", "pano": "Look all around these rooms in 360°. Tap one to try products in it.", "mine": "Rooms you uploaded. Tap one to try products in it.", "mineEmpty": "Rooms you upload will show here."}};
+      const D = {"types": {"preset": "2D", "pano": "360°", "mine": "My Rooms"}, "cats": {"preset": [["all", "All"], ["living", "Living Room"], ["kitchen", "Kitchen"], ["bathroom", "Bathroom"], ["bedroom", "Bedroom"], ["outdoor", "Outdoor"]], "pano": [["all", "All"], ["living", "Living Room"], ["dining", "Dining"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"]]}, "check": "<svg class=\"icon dd-opt__check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 6 9 17l-5-5\"/></svg>", "help": {"preset": "Choose a room type and category, then tap a room to try products in it.", "pano": "Look all around these rooms in 360°. Tap one to try products in it.", "mine": "Rooms you uploaded. Tap one to try products in it.", "mineEmpty": "Rooms you upload will show here."}};
       const grid = $('v2-grid');
       let type = 'preset';
       const cat = { preset: 'all', pano: 'all' };   // each room type remembers its own category
@@ -592,16 +607,25 @@ img{display:block;max-width:100%}
         const countText = shown + (shown === 1 ? ' room' : ' rooms');
         $('v2-count').textContent = countText;
         $('v2-count-label').textContent = countText;
-        $('v2-help').textContent = mine && mineCount === 0 ? D.help.mineEmpty : D.help[type];
-        /* My Rooms has no categories: the category dropdown goes away */
+        /* My Rooms has no categories: hide category navigation */
         $('v2-filters').classList.toggle('is-single', mine);
         $('v2-cat-field').hidden = mine;
         $('v2-type-value').textContent = D.types[type];
         $('v2-type-btn').setAttribute('aria-label', 'Room type: ' + D.types[type]);
         if (!mine) {
-          const label = catLabel(type, cat[type]);
-          $('v2-cat-value').textContent = label;
-          $('v2-cat-btn').setAttribute('aria-label', 'Category: ' + label);
+          const categoryList = $('v2-category-list');
+          categoryList.innerHTML = D.cats[type].map(([key, label]) =>
+            '<button type="button" class="v2-category" data-category="' + key + '" aria-pressed="' + (cat[type] === key) + '">' + label + '</button>'
+          ).join('');
+          categoryList.querySelectorAll('[data-category]').forEach((button) => {
+            button.addEventListener('click', () => {
+              cat[type] = button.getAttribute('data-category');
+              render();
+              button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            });
+          });
+        } else {
+          $('v2-category-list').innerHTML = '';
         }
       }
 
@@ -647,15 +671,25 @@ img{display:block;max-width:100%}
       });
       closeOverlays = (focusBtn) => dropdowns.some((dd) => dd.close(focusBtn));
 
+      const categoryList = $('v2-category-list');
+      categoryList.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          categoryList.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
       dropdown($('v2-type-btn'), $('v2-type-list'), () => {
         $('v2-type-list').querySelectorAll('[role="option"]').forEach((o) => o.setAttribute('aria-selected', o.getAttribute('data-value') === type ? 'true' : 'false'));
-      }, (v) => { if (v !== type) { type = v; render(); } });
-
-      dropdown($('v2-cat-btn'), $('v2-cat-list'), () => {
-        $('v2-cat-list').innerHTML = D.cats[type].map(([k, label]) =>
-          '<li role="option" tabindex="-1" aria-selected="' + (cat[type] === k) + '" data-value="' + k + '" class="dd-opt">' +
-          '<span class="dd-opt__label">' + label + '</span>' + D.check + '</li>').join('');
-      }, (v) => { cat[type] = v; render(); });
+      }, (v) => {
+        if (v !== type) {
+          type = v;
+          if (type !== 'mine') cat[type] = 'all';
+          render();
+          const categoryList = $('v2-category-list');
+          categoryList.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+      });
 
       /* ---- uploads go to My Rooms ---- */
       addUpload = (file, n) => {
